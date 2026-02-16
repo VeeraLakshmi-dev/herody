@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            transition: transform 0.3s ease;
+        }
+
+        .form-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-header h1 {
+            color: #333;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 0.95em;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1em;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #667eea;
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input:valid,
+        .form-group select:valid {
+            border-color: #28a745;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .success-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: linear-gradient(45deg, #dc3545, #e74c3c);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group input:invalid {
+            border-color: #dc3545;
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .floating-elements::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-elements::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            bottom: 20%;
+            right: 10%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .form-header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+    
+    <div class="form-container">
+        <div class="form-header">
+            <h1>Student Form</h1>
+            <p>Please fill in your details below</p>
+        </div>
+        
+        <form id="studentForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">Mobile Number *</label>
+                <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="college">College Name *</label>
+                <input type="text" id="college" name="college" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="degree">Degree *</label>
+                <select id="degree" name="degree" required>
+                    <option value="">Select your degree</option>
+                    <option value="Bachelor of Technology (B.Tech)">Bachelor of Technology (B.Tech)</option>
+                    <option value="Bachelor of Engineering (B.E)">Bachelor of Engineering (B.E)</option>
+                    <option value="Bachelor of Science (B.Sc)">Bachelor of Science (B.Sc)</option>
+                    <option value="Bachelor of Arts (B.A)">Bachelor of Arts (B.A)</option>
+                    <option value="Bachelor of Commerce (B.Com)">Bachelor of Commerce (B.Com)</option>
+                    <option value="Master of Technology (M.Tech)">Master of Technology (M.Tech)</option>
+                    <option value="Master of Engineering (M.E)">Master of Engineering (M.E)</option>
+                    <option value="Master of Science (M.Sc)">Master of Science (M.Sc)</option>
+                    <option value="Master of Arts (M.A)">Master of Arts (M.A)</option>
+                    <option value="Master of Commerce (M.Com)">Master of Commerce (M.Com)</option>
+                    <option value="Master of Business Administration (MBA)">Master of Business Administration (MBA)</option>
+                    <option value="Doctor of Philosophy (Ph.D)">Doctor of Philosophy (Ph.D)</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="passedOut">Year Passed Out *</label>
+                <select id="passedOut" name="passedOut" required>
+                    <option value="">Select year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit Form
+            </button>
+        </form>
+        
+        <div id="successMessage" class="success-message">
+            Form submitted successfully! Data prepared for Google Sheets.
+        </div>
+        
+        <div id="errorMessage" class="error-message">
+            Please fill in all required fields correctly.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Validate form
+            if (!validateForm(data)) {
+                showMessage('error', 'Please fill in all required fields correctly.');
+                return;
+            }
+            
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            // Simulate submission and send to Google Sheets
+            setTimeout(() => {
+                // Send data to Google Sheets
+                sendToGoogleSheets(data)
+                   .then(() => {
+    // Show success message
+    showMessage('success', 'Form submitted successfully!');
+    
+    // Reset form
+    this.reset();
+    
+    // Redirect to index.html after a short delay (e.g. 1.5 seconds)
+    setTimeout(() => {
+        window.location.href = 'form.html';
+    }, 1500);
+})
+
+                    .catch(error => {
+                        // Show error message
+                        showMessage('error', 'Error submitting form. Please try again.');
+                        console.error('Submission error:', error);
+                    })
+                    .finally(() => {
+                        // Re-enable submit button
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Submit Form';
+                    });
+                
+            }, 500);
+        });
+        
+        function validateForm(data) {
+            const requiredFields = ['name', 'email', 'mobile', 'college', 'degree', 'city', 'passedOut'];
+            
+            for (let field of requiredFields) {
+                if (!data[field] || data[field].trim() === '') {
+                    return false;
+                }
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(data.email)) {
+                return false;
+            }
+            
+            // Validate mobile number (10 digits)
+            const mobileRegex = /^[0-9]{10}$/;
+            if (!mobileRegex.test(data.mobile)) {
+                return false;
+            }
+            
+            return true;
+        }
+        
+        function showMessage(type, message) {
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Hide both messages first
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
+            
+            // Show appropriate message
+            if (type === 'success') {
+                successMsg.textContent = message;
+                successMsg.classList.add('show');
+                setTimeout(() => successMsg.classList.remove('show'), 4000);
+            } else {
+                errorMsg.textContent = message;
+                errorMsg.classList.add('show');
+                setTimeout(() => errorMsg.classList.remove('show'), 4000);
+            }
+        }
+        
+        // Function to send data to Google Sheets
+        function sendToGoogleSheets(data) {
+            // Replace 'YOUR_APPS_SCRIPT_URL' with the actual deployment URL from Google Apps Script
+            const scriptURL = 'https://script.google.com/macros/s/AKfycby7HRBbvEBVwiYWiH3roSEPsrm3-QHIKHXqX2RuJy3cxGkx77D4hHD_xtB37WNK1-GE/exec';
+            
+            return fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                console.log('Data sent to Google Sheets successfully');
+                return response;
+            })
+            .catch(error => {
+                console.error('Error sending to Google Sheets:', error);
+                throw error;
+            });
+        }
+        
+        // Add smooth animations to form inputs
+        document.querySelectorAll('input, select').forEach(element => {
+            element.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            element.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

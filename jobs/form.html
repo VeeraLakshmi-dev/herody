@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Assessment - Job Interview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .timer {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 1.3em;
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .answer-field {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .answer-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .success-page, .timeout-page {
+            text-align: center;
+            display: none;
+        }
+
+        .success-page.active, .timeout-page.active {
+            display: block;
+        }
+
+        .success-icon, .timeout-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .success-icon {
+            color: #28a745;
+        }
+
+        .timeout-icon {
+            color: #dc3545;
+        }
+
+        .success-message, .timeout-message {
+            font-size: 1.8em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .sub-message {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .question-counter {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+           
+            .header h1 {
+                font-size: 2em;
+            }
+           
+            .question {
+                font-size: 1.1em;
+            }
+           
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+           
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="assessment-form">
+            <div class="header">
+                <h1>Aptitude Assessment</h1>
+                <div class="timer" id="timer">Time: 10:00</div>
+                <div class="question-counter" id="question-counter">Question 1 of 10</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill" style="width: 10%"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-number" id="question-number">Question 1</div>
+                <div class="question" id="question-text"></div>
+                <textarea class="answer-field" id="answer-field" placeholder="Enter your answer here..."></textarea>
+            </div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prev-btn" onclick="previousQuestion()" disabled>Previous</button>
+                <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+                <button class="btn btn-primary" id="submit-btn" onclick="submitAssessment()" style="display: none;">Submit</button>
+            </div>
+        </div>
+
+        <div id="success-page" class="success-page">
+            <div class="success-icon">✅</div>
+            <div class="success-message">Assessment Submitted Successfully!</div>
+            <div class="sub-message">
+                Thank you for completing the Aptitude assessment.<br>
+                Your responses have been recorded and will be reviewed by our team.<br>
+                We will contact you within 3-5 business days with next steps.
+            </div>
+        </div>
+
+        <div id="timeout-page" class="timeout-page">
+            <div class="timeout-icon">⏰</div>
+            <div class="timeout-message">Time's Up!</div>
+            <div class="sub-message">
+                The assessment has timed out.<br>
+                Your responses up to this point have been automatically saved.<br>
+                Please contact the hiring team if you need assistance.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+    "Find the remainder when 7^1000 is divided by 100.",
+    "Let x + 1/x = 3. Find the value of x^5 + 1/x^5.",
+    "If a + b + c = 0, prove that (a² + bc)/(b² + ca) + (b² + ca)/(c² + ab) + (c² + ab)/(a² + bc) = 3.",
+    "The sum of the first n natural numbers is 105 and the sum of their squares is 945. Find n.",
+    "How many integers between 1 and 1000 are not divisible by 2, 3, or 5?",
+    "5 people each tell 2 truths and 1 lie about a number. How do you deduce the number logically?",
+    "You have two non-uniform ropes, each burns in exactly 1 hour. How can you measure exactly 45 minutes?",
+    "A circular table has 10 seats. In how many ways can 5 non-adjacent people be seated?",
+    "Given 8 balls, one heavier than others. Find the heavier one using a balance scale only twice.",
+    "A says either B or C is lying. B says A is lying. C says A is lying. Who is telling the truth?",
+    "Solve: x^4 - 10x^2 + 9 = 0.",
+    "If x^2 + 1/x^2 = 7, find x^4 + 1/x^4.",
+    "Find the minimum value of x^2 + 9/x^2.",
+    "If a + b + c = 5 and ab + bc + ca = 3, find a^2 + b^2 + c^2.",
+    "Solve: sqrt(x + sqrt(x + sqrt(x))) = 3.",
+    "How many ways to arrange letters of 'ASSASSINATION' such that all S's are together?",
+    "A box has 5 red, 4 green, 3 blue balls. 4 drawn randomly. Find probability that at least one of each color is drawn.",
+    "From 6 men and 5 women, form a committee of 4 with more women than men. In how many ways?",
+    "In how many ways can 10 different books be arranged such that 2 specific books are never together?",
+    "A 6-character password uses A–Z and 0–9, with no repeats and at least 2 digits. How many such passwords exist?"
+];
+
+
+        let currentQuestion = 0;
+        let answers = [];
+        let timeLeft = 600; // 10 minutes in seconds
+        let timerInterval;
+        let randomQuestions = [];
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function initializeAssessment() {
+            // Check if this is a fresh start or resuming
+            const savedStartTime = sessionStorage.getItem('assessmentStartTime');
+           
+            if (savedStartTime) {
+                // Resume existing assessment
+                const startTime = parseInt(savedStartTime);
+                const elapsedTime = Math.floor((Date.now() - startTime) / 1000);
+                timeLeft = Math.max(0, 600 - elapsedTime);
+               
+                // Load saved data
+                randomQuestions = JSON.parse(sessionStorage.getItem('assessmentQuestions') || '[]');
+                answers = JSON.parse(sessionStorage.getItem('assessmentAnswers') || '[]');
+                currentQuestion = parseInt(sessionStorage.getItem('currentQuestion') || '0');
+               
+                // If time has already expired, trigger timeout
+                if (timeLeft <= 0) {
+                    timeoutAssessment();
+                    return;
+                }
+            } else {
+                // Fresh start
+                randomQuestions = shuffleArray(questions).slice(0, 10);
+                answers = new Array(10).fill('');
+                currentQuestion = 0;
+                timeLeft = 600;
+               
+                // Save initial state
+                sessionStorage.setItem('assessmentStartTime', Date.now().toString());
+                sessionStorage.setItem('assessmentQuestions', JSON.stringify(randomQuestions));
+                sessionStorage.setItem('assessmentAnswers', JSON.stringify(answers));
+                sessionStorage.setItem('currentQuestion', '0');
+            }
+           
+            displayQuestion();
+            startTimer();
+        }
+
+        function displayQuestion() {
+            document.getElementById('question-text').textContent = randomQuestions[currentQuestion];
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1}`;
+            document.getElementById('question-counter').textContent = `Question ${currentQuestion + 1} of 10`;
+            document.getElementById('answer-field').value = answers[currentQuestion];
+           
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / 10) * 100;
+            document.getElementById('progress-fill').style.width = progress + '%';
+           
+            // Update navigation buttons
+            document.getElementById('prev-btn').disabled = currentQuestion === 0;
+           
+            if (currentQuestion === 9) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('submit-btn').style.display = 'none';
+            }
+        }
+
+        function saveCurrentAnswer() {
+            answers[currentQuestion] = document.getElementById('answer-field').value;
+            // Save to session storage
+            sessionStorage.setItem('assessmentAnswers', JSON.stringify(answers));
+            sessionStorage.setItem('currentQuestion', currentQuestion.toString());
+        }
+
+        function nextQuestion() {
+            saveCurrentAnswer();
+            if (currentQuestion < 9) {
+                currentQuestion++;
+                displayQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            saveCurrentAnswer();
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function submitAssessment() {
+            saveCurrentAnswer();
+            clearInterval(timerInterval);
+           
+            // Mark assessment as submitted and clear session data
+            sessionStorage.setItem('assessmentSubmitted', 'true');
+            sessionStorage.setItem('finalAnswers', JSON.stringify(answers));
+           
+            // Clear active session data
+            sessionStorage.removeItem('assessmentStartTime');
+            sessionStorage.removeItem('assessmentQuestions');
+            sessionStorage.removeItem('assessmentAnswers');
+            sessionStorage.removeItem('currentQuestion');
+           
+            // Hide assessment form and show success page
+            document.getElementById('assessment-form').style.display = 'none';
+            document.getElementById('success-page').classList.add('active');
+           
+            // Store answers (in a real application, you'd send this to a server)
+            console.log('Assessment submitted with answers:', answers);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+               
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+               
+                document.getElementById('timer').textContent =
+                    `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+               
+                if (timeLeft <= 0) {
+                    timeoutAssessment();
+                }
+            }, 1000);
+        }
+
+        function timeoutAssessment() {
+            clearInterval(timerInterval);
+           
+            // Save current answer before timeout
+            saveCurrentAnswer();
+           
+            // Mark assessment as timed out and clear session data
+            sessionStorage.setItem('assessmentTimedOut', 'true');
+            sessionStorage.setItem('timeoutAnswers', JSON.stringify(answers));
+           
+            // Clear active session data
+            sessionStorage.removeItem('assessmentStartTime');
+            sessionStorage.removeItem('assessmentQuestions');
+            sessionStorage.removeItem('assessmentAnswers');
+            sessionStorage.removeItem('currentQuestion');
+           
+            // Hide assessment form and show timeout page
+            document.getElementById('assessment-form').style.display = 'none';
+            document.getElementById('timeout-page').classList.add('active');
+           
+            // Store partial answers
+            console.log('Assessment timed out with partial answers:', answers);
+        }
+
+        function checkAssessmentStatus() {
+            // Check if assessment was previously timed out
+            if (sessionStorage.getItem('assessmentTimedOut') === 'true') {
+                // Show timeout page immediately
+                document.getElementById('assessment-form').style.display = 'none';
+                document.getElementById('timeout-page').classList.add('active');
+                return false; // Don't initialize assessment
+            }
+           
+            // Check if assessment was previously submitted
+            if (sessionStorage.getItem('assessmentSubmitted') === 'true') {
+                // Show success page immediately
+                document.getElementById('assessment-form').style.display = 'none';
+                document.getElementById('success-page').classList.add('active');
+                return false; // Don't initialize assessment
+            }
+           
+            return true; // Can proceed with assessment
+        }
+
+        // Initialize the assessment when page loads
+        window.addEventListener('load', function() {
+            if (checkAssessmentStatus()) {
+                initializeAssessment();
+            }
+        });
+
+        // Save answer when user types
+        document.getElementById('answer-field').addEventListener('input', saveCurrentAnswer);
+
+        // Prevent page refresh/close without warning
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+    </script>
+</body>
+</html>
